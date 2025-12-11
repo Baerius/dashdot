@@ -89,6 +89,12 @@ export type HardwareInfo = {
   gpu: GpuInfo;
 };
 
+export type BookmarkEntry = {
+  url: string;
+  color: string;
+  iconUrl?: string;
+}
+
 export type Config = {
   // General
   port: number;
@@ -115,7 +121,7 @@ export type Config = {
   gpu_model_filter: string[];
 
   // Widgets, Labels
-  widget_list: ('os' | 'cpu' | 'storage' | 'ram' | 'network' | 'gpu')[];
+  widget_list: ('os' | 'bookmarks' | 'cpu' | 'storage' | 'ram' | 'network' | 'gpu')[];
   os_label_list: ('os' | 'arch' | 'up_since' | 'dash_version')[];
   cpu_label_list: ('brand' | 'model' | 'cores' | 'threads' | 'frequency')[];
   storage_label_list: ('brand' | 'size' | 'type' | 'raid')[];
@@ -165,6 +171,11 @@ export type Config = {
   gpu_widget_min_width: number;
   gpu_shown_datapoints: number;
   gpu_poll_interval: number;
+
+  // BookMarks Widget
+  bookmarks_widget_grow: number;
+  bookmarks_widget_min_width: number;
+  bookmarks_entries: BookmarkEntry[];
 
   // Overrides
   override: {

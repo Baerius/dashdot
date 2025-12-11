@@ -15,6 +15,7 @@ type Theme = {
     storagePrimary: string;
     networkPrimary: string;
     gpuPrimary: string;
+    bookmarksPrimary: string;
   };
 };
 
@@ -35,6 +36,7 @@ const lightTheme: Theme = {
     storagePrimary: '#49e37a',
     networkPrimary: '#ffd745',
     gpuPrimary: '#c97bff',
+    bookmarksPrimary: '#ffac1c'
   },
 };
 
@@ -55,6 +57,7 @@ const darkTheme: Theme = {
     storagePrimary: '#22b352',
     networkPrimary: '#e9c235',
     gpuPrimary: '#a135eb',
+    bookmarksPrimary: '#ff4d00'
   },
 };
 

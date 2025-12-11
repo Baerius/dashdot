@@ -12,9 +12,52 @@ services:
     restart: unless-stopped
     privileged: true
     environment:
-      - DASHDOT_ENABLE_CPU_TEMPS=true
-      - DASHDOT_SPEED_TEST_FROM_PATH=/app/speedtest_result
-      - DASHDOT_SHOW_DASH_VERSION=none
+      DASHDOT_ENABLE_CPU_TEMPS: true
+      DASHDOT_SPEED_TEST_FROM_PATH: /app/speedtest_result
+      DASHDOT_SHOW_DASH_VERSION: none
+      DASHDOT_BOOKMARKS_ENTRIES: |
+        [
+          {
+            "url": "http://192.168.0.148:8123",
+            "color": "#5ee2ff",
+            "iconUrl": "http://192.168.0.148:9012/i/8d6728db-5208-468b-a3d0-da3f7ba3443b.png"
+          },
+          {
+            "url": "http://192.168.0.148:8096",
+            "color": "#a55ec4",
+            "iconUrl": "http://192.168.0.148:9012/i/756d3fcf-6195-46d3-a2fe-30817b297723.png"
+          },
+          {
+            "url": "http://192.168.0.148:9001",
+            "color": "#2979ff",
+            "iconUrl": "http://192.168.0.148:9012/i/742b1f41-cc6f-4537-974c-b9219ebc5719.png"
+          },
+          {
+            "url": "http://192.168.0.148:9000",
+            "color": "#00897b",
+            "iconUrl": "http://192.168.0.148:9012/i/c2e2cd0a-e53a-4126-ab5f-ed5424a15c2b.png"
+          },
+          {
+            "url": "http://192.168.0.148:7878",
+            "color": "#ffc230",
+            "iconUrl": "http://192.168.0.148:9012/i/662a71f1-e77b-4151-a92b-997cc171f5bb.png"
+          },
+          {
+            "url": "http://192.168.0.148:9696",
+            "color": "#e66000",
+            "iconUrl": "http://192.168.0.148:9012/i/236aa1e4-c638-48f5-8bd9-94d4f823ae88.png"
+          },
+          {
+            "url": "http://192.168.0.148:9012",
+            "color": "#43a047",
+            "iconUrl": "http://192.168.0.148:9012/i/b753160d-09fe-4653-aa83-6fd5b6fc5053.png"
+          },
+          {
+            "url": "http://192.168.0.148:5001",
+            "color": "#74c2ff",
+            "iconUrl": "http://192.168.0.148:9012/i/23040678-3add-4d0a-9f6c-49af07a248d3.png"
+          }
+        ]
     ports:
       - 3000:3000 # view
       - 3001:3001 # server

@@ -1,0 +1,77 @@
+---
+sidebar_position: 3
+tags:
+  - Configuration
+  - Styles
+title: Bookmarks
+---
+
+{/* markdownlint-disable */}
+
+# Bookmarks Widget
+
+{/* markdownlint-enable */}
+
+Bookmarks widget offers a way to collect apps and links in a grid, allowing the use of dashdot as a basic server's homepage.
+
+
+## Options
+
+### `DASHDOT_BOOKMARKS_ENTRIES`
+
+An array of objects, each with three properties:
+- url: The url of the bookmark.
+- color: an HEX color string.
+- iconUrl: a public url to get the icon from.
+
+```js
+    DASHDOT_BOOKMARKS_ENTRIES: |
+        [
+          {
+            "url": "https://www.google.com",
+            "color": "#4285F4",
+            "iconUrl": "https://www.google.com/favicon.ico"
+          },
+          {
+            "url": "https://www.bing.com",
+            "color": "#008373",
+            "iconUrl": "https://www.bing.com/favicon.ico"
+          },
+          {
+            "url": "https://duckduckgo.com",
+            "color": "#DE5833",
+            "iconUrl": "https://duckduckgo.com/favicon.ico"
+          },
+          {
+            "url": "https://search.yahoo.com",
+            "color": "#6001D2",
+            "iconUrl": "https://search.yahoo.com/favicon.ico"
+          },
+          {
+            "url": "https://www.startpage.com",
+            "color": "#1B6CF2",
+            "iconUrl": "https://www.startpage.com/favicon.ico"
+          },
+          {
+            "url": "https://search.brave.com",
+            "color": "#FB542B",
+            "iconUrl": "https://cdn.search.brave.com/serp/v3/_app/immutable/assets/brave-logo-small.1fMdoHsa.svg"
+          },
+          {
+            "url": "https://www.ecosia.org",
+            "color": "#23B8A5",
+            "iconUrl": "https://www.ecosia.org/favicon.ico"
+          },
+          {
+            "url": "https://www.baidu.com",
+            "color": "#2319DC",
+            "iconUrl": "https://www.baidu.com/favicon.ico"
+          },
+          {
+            "url": "https://yandex.com",
+            "color": "#FF0000",
+            "iconUrl": "https://yandex.com/favicon.ico"
+          }
+        ]
+```
+

@@ -15,6 +15,7 @@ import { RamWidget } from '../widgets/ram';
 import { ServerWidget } from '../widgets/server';
 import { StorageWidget } from '../widgets/storage';
 import { ThemedText } from './text';
+import { BookmarksWidget } from '../widgets/bookmarks';
 
 const containerVariants = {
   animate: {
@@ -122,6 +123,12 @@ export const MainWidgetContainer: FC = () => {
       minWidth: config.os_widget_min_width,
       Widget: ServerWidget,
       data: osData,
+    },
+    bookmarks: {
+      grow: config.bookmarks_widget_grow,
+      minWidth: config.bookmarks_widget_min_width,
+      Widget: BookmarksWidget,
+      data: config.bookmarks_entries
     },
     cpu: {
       grow: config.cpu_widget_grow,

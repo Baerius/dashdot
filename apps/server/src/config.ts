@@ -1,3 +1,4 @@
+// Adds DASHDOT_APP_LAUNCHERS JSON parsing and exposes CONFIG.app_launchers
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Config } from '@dash/common';
 
@@ -26,7 +27,42 @@ const kv = <T extends boolean>(
     })
   );
 
-export const CONFIG: Config = {
+export interface BookmarkEntry {
+  url: string;
+  color: string;
+  iconUrl?: string;
+}
+
+const parseBookmarkEntries = (raw?: string): BookmarkEntry[] => {
+  if (!raw) return [];
+  try {
+    const BookmarkEntries = JSON.parse(raw);
+    if (!Array.isArray(BookmarkEntries)) return [];
+    return BookmarkEntries
+      .filter(
+        (app: any) =>
+          app &&
+          typeof app.url === 'string' &&
+          app.url.length > 0 &&
+          typeof app.color === 'string' &&
+          app.color.length > 0 &&
+          typeof app.iconUrl === 'string' &&
+          app.iconUrl.length > 0
+      )
+      .slice(0, 9)
+      .map((app: any) => {
+        return {
+          url: app.url,
+          color: app.color,
+          iconUrl: app.iconUrl,
+        } as BookmarkEntry;
+      });
+  } catch {
+    return [];
+  }
+};
+
+export const CONFIG: Config =  {
   port: numNull(penv('PORT')) ?? 3001,
   routing_path: penv('ROUTING_PATH') ?? '/',
   running_in_docker: penv('RUNNING_IN_DOCKER') === 'true',
@@ -54,7 +90,7 @@ export const CONFIG: Config = {
   gpu_model_filter: lst(penv('GPU_MODEL_FILTER') ?? ''),
 
   widget_list: lst(
-    penv('WIDGET_LIST') ?? 'os,cpu,storage,ram,network'
+    penv('WIDGET_LIST') ?? 'os,bookmarks,cpu,storage,ram,network'
   ) as any[],
   os_label_list: lst(penv('OS_LABEL_LIST') ?? 'os,arch,up_since') as any[],
   cpu_label_list: lst(
@@ -102,6 +138,10 @@ export const CONFIG: Config = {
   gpu_widget_min_width: numNull(penv('GPU_WIDGET_MIN_WIDTH')) ?? 700,
   gpu_shown_datapoints: numNull(penv('GPU_SHOWN_DATAPOINTS')) ?? 20,
   gpu_poll_interval: numNull(penv('GPU_POLL_INTERVAL')) ?? 1000,
+
+  bookmarks_widget_grow: numNull(penv('BOOKMARKS_WIDGET_GROW')) ?? 1,
+  bookmarks_widget_min_width: numNull(penv('BOOKMARKS_WIDGET_MIN_WIDTH')) ?? 500,
+  bookmarks_entries: parseBookmarkEntries(penv('BOOKMARKS_ENTRIES')),
 
   override: {
     os: penv('OVERRIDE_OS'),
